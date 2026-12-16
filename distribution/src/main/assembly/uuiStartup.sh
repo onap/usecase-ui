@@ -1,3 +1,4 @@
+#!/bin/sh
 #
 # Copyright 2020 CMCC Corporation.
 #
@@ -14,15 +15,11 @@
 # limitations under the License.
 #
 
-echo "### Starting usecase-ui"
+set -e
+RUNHOME=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export CATALINA_HOME="$RUNHOME/tomcat"
+export CATALINA_BASE="$CATALINA_HOME"
 
-cp -f /home/uui/server.xml /home/uui/tomcat/conf/
-echo "cp server.xml"
-
-cp -f /home/uui/web.xml /home/uui/tomcat/conf/
-echo "cp web.xml"
-
-cp -f /home/uui/uuiServer.jks /home/uui/tomcat/conf/
-echo "cp uuiServer.jks"
-
-bash /home/uui/tomcat/bin/catalina.sh run
+mkdir -p "$CATALINA_BASE/logs" "$CATALINA_BASE/temp"
+cp -f "$RUNHOME/server.xml" "$RUNHOME/web.xml" "$RUNHOME/uuiServer.jks" "$CATALINA_BASE/conf/"
+exec "$CATALINA_HOME/bin/catalina.sh" run
