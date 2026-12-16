@@ -15,14 +15,7 @@
 # limitations under the License.
 #
 
-DIRNAME=`dirname $0`
-RUNHOME=`cd $DIRNAME/; pwd`
-echo @RUNHOME@ $RUNHOME
-
-echo "### shutdown usecase-ui";
-cd $RUNHOME
-cd ./tomcat
-export CATALINA_HOME=$RUNHOME/tomcat
-export CATALINA_BASE=$RUNHOME/tomcat
-$RUNHOME/tomcat/bin/shutdown.sh &
-echo "### shutdown usecase-ui end";
+RUNHOME=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
+export CATALINA_HOME="$RUNHOME/tomcat"
+export CATALINA_BASE="$CATALINA_HOME"
+exec "$CATALINA_HOME/bin/shutdown.sh"

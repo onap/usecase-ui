@@ -72,9 +72,13 @@
                connectionTimeout="20000"
                redirectPort="8443" />
     -->
-<Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
-               maxThreads="150" SSLEnabled="true" scheme="https" secure="true"
-               clientAuth="false" sslProtocol="TLS" keystoreFile="conf/uuiServer.jks" keystorePass="Aa123456" />
+    <Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
+               maxThreads="150" SSLEnabled="true" scheme="https" secure="true">
+        <SSLHostConfig>
+            <Certificate certificateKeystoreFile="conf/uuiServer.jks"
+                         certificateKeystorePassword="Aa123456" certificateKeystoreType="JKS" type="RSA" />
+        </SSLHostConfig>
+    </Connector>
 
 <!-- A "Connector" using the shared thread pool-->
     <!--
@@ -161,12 +165,8 @@
         <Valve className="org.apache.catalina.authenticator.SingleSignOn" />
         -->
 
-        <!-- Access log processes all example.
-             Documentation at: /docs/config/valve.html
-             Note: The pattern used is equivalent to using pattern="common" -->
-        <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
-               prefix="localhost_access_log" suffix=".txt"
-               pattern="%h %l %u %t &quot;%r&quot; %s %b" />
+        <Valve className="org.apache.catalina.valves.AccessLogValve" directory="/dev"
+               prefix="stdout" suffix="" rotatable="false" buffered="false" pattern="common" />
 
       </Host>
     </Engine>
