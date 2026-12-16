@@ -11,6 +11,23 @@ Confirm that the Usecase-UI microservice has been successfully registered in MSB
 **2. Register Usecase-UI MicroService**
 =======================================
 
+For production deployments that use the portal container's HTTPS listener on
+port 8443, configure a deployment-specific certificate before registering the
+portal with MSB. The bundled ``uuiServer.jks`` keystore is for local testing.
+
+#. Use a keystore containing the server certificate and private key. The
+   certificate must include the IP address used in the MSB registration as an
+   IP subject alternative name. Configure MSB to trust the certificate's
+   issuing CA.
+#. Copy ``/app/tomcat/conf/server.xml`` from the portal image and update the
+   HTTPS connector's ``Certificate`` element. Set ``certificateKeystoreFile``
+   to the keystore path inside the container. Set ``certificateKeystoreType``
+   and ``certificateKeystorePassword`` for the keystore, and set ``type`` to
+   match the certificate's key algorithm.
+#. Mount both files read-only as deployment secrets, with the updated XML at
+   ``/app/tomcat/conf/server.xml`` and the keystore at the configured path.
+   Ensure Tomcat can read both files as UID and GID ``65534``.
+
 If Usecase-UI microservice does not exist in MSB, please register them manually.
 ::
    

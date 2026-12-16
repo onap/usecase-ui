@@ -15,21 +15,5 @@
 # limitations under the License.
 #
 
-
-DIRNAME=`dirname $0`
-RUNHOME=`cd $DIRNAME/; pwd`
-echo @RUNHOME@ $RUNHOME
-echo "### Starting usecase-ui";
-cd ./tomcat
-if [ ! -d "$RUNHOME/tomcat/logs" ]; then
-  mkdir $RUNHOME/tomcat/logs
-fi
-export CATALINA_HOME=$RUNHOME/tomcat
-export CATALINA_BASE=$RUNHOME/tomcat
-cp /home/uui/server.xml $RUNHOME/tomcat/conf
-cp /home/uui/web.xml $RUNHOME/tomcat/conf
-cp /home/uui/uuiServer.jks $RUNHOME/tomcat/conf
-$RUNHOME/tomcat/bin/startup.sh
-tail -f /home/uui/tomcat/logs/catalina.out
-
-echo "### Starting usecase-ui end";
+RUNHOME=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
+exec "$RUNHOME/uuiStartup.sh"
